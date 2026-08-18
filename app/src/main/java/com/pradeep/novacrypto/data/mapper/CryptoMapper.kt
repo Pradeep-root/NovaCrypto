@@ -10,7 +10,7 @@ fun GlobalDataDto.toGlobalMarket(): GlobalMarket {
     return GlobalMarket(
         marketCap = data.totalMarketCap["usd"] ?: 0.0,
         volume24hrs = data.totalVolume["usd"] ?: 0.0,
-        volume24hrsPercent = data.volumeChange24hUsd,
+        volume24hrsPercent = data.marketCapChange24hUsd,
         btcPercentage = btc,
         ethPercentage = eth,
         othersPercentage = 100 - btc - eth

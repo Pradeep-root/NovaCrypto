@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pradeep.novacrypto.domain.model.GlobalMarket
+import com.pradeep.novacrypto.presentation.utils.CryptoFormatUtils.formatCompactCurrency
+import com.pradeep.novacrypto.presentation.utils.CryptoFormatUtils.percentage
 import com.pradeep.novacrypto.ui.theme.Green500
 import com.pradeep.novacrypto.ui.theme.Red500
 
@@ -92,17 +93,25 @@ private fun GlobalMarketCard(globalMarket: GlobalMarket) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
-                    Text("$2.64T", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        formatCompactCurrency(globalMarket.marketCap),
+                        color = Color.Black,
+                        style = MaterialTheme.typography.titleLarge
+                    )
                     Text("Market Cap", style = MaterialTheme.typography.bodySmall)
                 }
                 Column {
-                    Text("$98.4B", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        formatCompactCurrency(globalMarket.volume24hrs),
+                        color = Color.Black,
+                        style = MaterialTheme.typography.titleLarge
+                    )
                     Text("24h Volume", style = MaterialTheme.typography.bodySmall)
                 }
                 Column {
                     Text(
-                        "+1.8%",
-                        color = if (true) Green500 else Red500,
+                        percentage(globalMarket.volume24hrsPercent),
+                        color = if (globalMarket.volume24hrsPercent > 0) Green500 else Red500,
                         style = MaterialTheme.typography.titleLarge
                     )
                     Text("24h Change", style = MaterialTheme.typography.bodySmall)
